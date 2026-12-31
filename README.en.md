@@ -26,6 +26,11 @@
 > [!TIP]
 > This repository contains a comprehensive **Java Concurrency (`java.util.concurrent` / JUC)** study notebook centered on **[juc并发编程 .md](./juc并发编程%20.md)** (11,500+ lines · 177 diagrams, written in **Chinese**).
 > This English README serves as a complete architectural overview, quick-reference handbook, comparison matrix, and interview index with direct anchor links into the main note.
+>
+> **Author's Note**:
+> - Spent nearly a month learning JUC — there is a lot to absorb, so I summarized everything I understood here as a reference whenever I forget a topic. Feel free to use it 😉
+> - Opening `juc并发编程 .md` in **Typora** is recommended so you can jump through the table of contents alongside all diagrams 😎
+> - Great both for learning from scratch and for backend interview prep covering underlying principles and JDK source code.
 
 ---
 
