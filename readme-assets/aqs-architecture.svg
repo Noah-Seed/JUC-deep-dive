@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" width="1280" height="460">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1226"/>
+      <stop offset="100%" stop-color="#141938"/>
+    </linearGradient>
+    <linearGradient id="topViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" fill-opacity="0.4"/>
+    </pattern>
+    <marker id="arrBi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="460" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="460" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="1278" height="458" rx="17" fill="none" stroke="#2D3A66" stroke-width="1.5"/>
+  <rect x="2" y="1" width="1276" height="4" rx="2" fill="url(#topViolet)"/>
+
+  <!-- Header -->
+  <rect x="520" y="28" width="240" height="26" rx="13" fill="#1E1A3B" stroke="#818CF8" stroke-width="1.1"/>
+  <text x="640" y="45.5" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#C4B5FD">ABSTRACT QUEUED SYNCHRONIZER</text>
+  <text x="640" y="88" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">AQS 底层同步器架构与子类生态</text>
+
+  <!-- Top Core State Box -->
+  <rect x="44" y="118" width="760" height="106" rx="14" fill="#15183B" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="68" y="144" font-family="'SF Mono',Consolas,monospace" font-size="12" font-weight="700" fill="#C4B5FD">AQS 核心状态机（AbstractQueuedSynchronizer）</text>
+
+  <rect x="68" y="158" width="336" height="50" rx="10" fill="#2A2018" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="236" y="180" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="14" font-weight="700" fill="#FCD34D">volatile int state</text>
+  <text x="236" y="198" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#CBD5E1">CAS 原子更新 · 独占重入计数 / 共享许可数</text>
+
+  <rect x="424" y="158" width="356" height="50" rx="10" fill="#101D36" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="602" y="180" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="14" font-weight="700" fill="#7DD3FC">exclusiveOwnerThread</text>
+  <text x="602" y="198" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#CBD5E1">记录当前独占锁持有线程 · 支持可重入判定</text>
+
+  <!-- Vertical arrow to CLH Queue -->
+  <line x1="424" y1="224" x2="424" y2="250" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrAmber)"/>
+  <text x="438" y="242" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#FCD34D">CAS 抢锁失败 → 入队 park()</text>
+
+  <!-- CLH Queue Box -->
+  <rect x="44" y="254" width="760" height="106" rx="14" fill="#111936" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="68" y="280" font-family="'SF Mono',Consolas,monospace" font-size="12" font-weight="700" fill="#7DD3FC">CLH 双向 FIFO 同步等待队列（acquire / release 模板方法）</text>
+
+  <!-- Nodes -->
+  <rect x="74" y="296" width="136" height="46" rx="9" fill="#2A265A" stroke="#818CF8" stroke-width="1.3"/>
+  <text x="142" y="317" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="13" font-weight="700" fill="#E0E7FF">Head (哨兵)</text>
+  <text x="142" y="333" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="10" fill="#A5B4FC">thread = null</text>
+
+  <line x1="212" y1="319" x2="256" y2="319" stroke="#818CF8" stroke-width="1.8" marker-start="url(#arrBi)" marker-end="url(#arrBi)"/>
+
+  <rect x="260" y="296" width="144" height="46" rx="9" fill="#101D36" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="332" y="317" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="13" font-weight="700" fill="#7DD3FC">Node (T1)</text>
+  <text x="332" y="333" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="10" fill="#94A3B8">waitStatus = -1</text>
+
+  <line x1="406" y1="319" x2="450" y2="319" stroke="#818CF8" stroke-width="1.8" marker-start="url(#arrBi)" marker-end="url(#arrBi)"/>
+
+  <rect x="454" y="296" width="144" height="46" rx="9" fill="#101D36" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="526" y="317" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="13" font-weight="700" fill="#7DD3FC">Node (T2)</text>
+  <text x="526" y="333" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="10" fill="#94A3B8">waitStatus = -1</text>
+
+  <line x1="600" y1="319" x2="644" y2="319" stroke="#818CF8" stroke-width="1.8" marker-start="url(#arrBi)" marker-end="url(#arrBi)"/>
+
+  <rect x="648" y="296" width="130" height="46" rx="9" fill="#122736" stroke="#22D3EE" stroke-width="1.2"/>
+  <text x="713" y="317" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="13" font-weight="700" fill="#67E8F9">Tail (T3)</text>
+  <text x="713" y="333" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="10" fill="#94A3B8">CAS 入队尾部</text>
+
+  <!-- Right Panel: ConditionObject + Template Hooks -->
+  <rect x="832" y="118" width="404" height="242" rx="14" fill="#122428" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="856" y="144" font-family="'SF Mono',Consolas,monospace" font-size="12" font-weight="700" fill="#6EE7B7">ConditionObject 单向条件队列</text>
+
+  <rect x="856" y="160" width="356" height="62" rx="10" fill="#0F172A" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.1"/>
+  <text x="1034" y="185" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="12.5" font-weight="700" fill="#6EE7B7">await() → 释放锁并挂入条件队列</text>
+  <text x="1034" y="207" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="11.5" fill="#94A3B8">signal() → 节点转移回 CLH 同步队列</text>
+
+  <!-- Arrow linking Condition to CLH -->
+  <line x1="856" y1="191" x2="808" y2="306" stroke="#34D399" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrMint)"/>
+
+  <text x="856" y="250" font-family="'SF Mono',Consolas,monospace" font-size="11.5" font-weight="700" fill="#FCD34D">子类按需重写的模板钩子：</text>
+  <g font-family="'SF Mono',Consolas,monospace" font-size="11.5">
+    <rect x="856" y="262" width="172" height="34" rx="8" fill="#1B213C" stroke="#818CF8" stroke-width="1"/>
+    <text x="942" y="283" text-anchor="middle" fill="#C4B5FD">tryAcquire(int)</text>
+    <rect x="1040" y="262" width="172" height="34" rx="8" fill="#1B213C" stroke="#818CF8" stroke-width="1"/>
+    <text x="1126" y="283" text-anchor="middle" fill="#C4B5FD">tryRelease(int)</text>
+    <rect x="856" y="308" width="172" height="34" rx="8" fill="#1B213C" stroke="#38BDF8" stroke-width="1"/>
+    <text x="942" y="329" text-anchor="middle" fill="#7DD3FC">tryAcquireShared</text>
+    <rect x="1040" y="308" width="172" height="34" rx="8" fill="#1B213C" stroke="#38BDF8" stroke-width="1"/>
+    <text x="1126" y="329" text-anchor="middle" fill="#7DD3FC">tryReleaseShared</text>
+  </g>
+
+  <!-- Bottom Ecosystem Bar -->
+  <rect x="44" y="382" width="1192" height="54" rx="12" fill="#181B2F" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="68" y="414" font-family="'SF Mono',Consolas,monospace" font-size="12" font-weight="700" fill="#FBBF24">基于 AQS 构建的同步器：</text>
+  <g font-family="'SF Mono',Consolas,monospace" font-size="12" font-weight="700">
+    <rect x="268" y="393" width="144" height="32" rx="16" fill="#101D36" stroke="#38BDF8" stroke-width="1.1"/>
+    <text x="340" y="414" text-anchor="middle" fill="#7DD3FC">ReentrantLock</text>
+
+    <rect x="424" y="393" width="174" height="32" rx="16" fill="#1E1A3B" stroke="#818CF8" stroke-width="1.1"/>
+    <text x="511" y="414" text-anchor="middle" fill="#C4B5FD">ReadWriteLock</text>
+
+    <rect x="610" y="393" width="124" height="32" rx="16" fill="#122736" stroke="#22D3EE" stroke-width="1.1"/>
+    <text x="672" y="414" text-anchor="middle" fill="#67E8F9">Semaphore</text>
+
+    <rect x="746" y="393" width="154" height="32" rx="16" fill="#2A2018" stroke="#F59E0B" stroke-width="1.1"/>
+    <text x="823" y="414" text-anchor="middle" fill="#FCD34D">CountDownLatch</text>
+
+    <rect x="912" y="393" width="146" height="32" rx="16" fill="#122826" stroke="#34D399" stroke-width="1.1"/>
+    <text x="985" y="414" text-anchor="middle" fill="#6EE7B7">CyclicBarrier</text>
+
+    <rect x="1070" y="393" width="146" height="32" rx="16" fill="#2B1A2B" stroke="#FB7185" stroke-width="1.1"/>
+    <text x="1143" y="414" text-anchor="middle" fill="#FDA4AF">MyLock (手写)</text>
+  </g>
+</svg>

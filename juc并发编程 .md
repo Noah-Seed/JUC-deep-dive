@@ -1,6 +1,6 @@
-# 一。进程和线程
+# 一.进程和线程
 
-## **进程：**
+## 1.**进程**
 
 进程可以看作是程序运行的一个实例，进程用来加载指令到CPU，将数据加载到内存，管理IO的。
 
@@ -10,7 +10,7 @@
 
 进程就是用来**分配资源**的，可以看作 **一个正在运行的程序**
 
-## **线程：**
+## 2.**线程**
 
 一个线程是一个指令流，每一条指令流以一定的顺序交给CPU执行
 
@@ -18,9 +18,9 @@
 
 
 
-# 二。并行和并发
+# 二.并行和并发
 
-## **并发：**
+## 1.并发
 
 某段时间内，宏观上所有的任务同时执行，但微观上是交替执行的，比如CPU循环交替的执行每个任务，但是循环交替的太快了，所以感知不到在交替运行。
 
@@ -28,31 +28,31 @@
 
 单核CPU执行多个任务的时候都是并发执行的。
 
-## **并行：**
+## 2.**并行**
 
 真正的同一时刻执行多个任务，比如：一个人左手吃饭，同时右手写作业，这两件事就是实打实的同时在做。
 
 多核CPU能够实现并行。
 
-## 并发和并行：
+## 3.并发和并行
 
 但是大多数情况是并发和并行都有，比如产生资源的竞争，雇主做饭+休息，保姆做饭+照顾孩子，因为只有一口锅，所以做饭这件事情得交替执行，这是并发，但是休息和照顾孩子可以各做各的，这是并行。
 
 
 
-# 三。同步和异步
+# 三.同步和异步
 
-## 同步：
+## 1.同步
 
 需要等待结果返回才能继续进行，就是同步。
 
-## 异步：
+## 2.异步
 
 不需要等待结果返回就继续执行，就是异步
 
 多线程可以让方法执行变成异步的， 比如读取磁盘文件要花费5s，如果没有线程调度机制，那这5s内调用者只能等着，什么也做不了。
 
-## 提升效率：
+## 3.提升效率
 
 多核CPU的优势，可以开启多个线程提高运行效率。
 
@@ -64,21 +64,21 @@
 
 但是多核CPU的情况下，速度就有差别了。
 
-## 结论：
+## 4.结论
 
 单核CPU下，多线程并不能实际提升效率，知识为了能够在不同的任务之间切换，不同的线程轮流使用CPU，不至于一个线程一直占用CPU。
 
 
 
-# 四。Java线程
+# 四.Java线程
 
 Java程序只要一启动都会有一个线程，也就是主线程。
 
 主线程之外可以额外创建新的线程。
 
-## 创建线程的方法：
+## 1.创建线程的方法
 
-### 1。new Thread
+### new Thread
 
 通过 new Thread 创建线程的实列，并配合匿名内部类实现 Runnable 接口当中的 run 方法。
 
@@ -123,7 +123,7 @@ public class ThreadTestDemo1 {
 
 
 
-### 2。Runnable 和 Thread 分开创建
+### Runnable 和 Thread 分开创建
 
 可以先创建Runable的对象，指定执行的任务。
 
@@ -163,7 +163,7 @@ public class ThreadTestDemo2 {
 
 
 
-### 3。简化
+### 简化
 
 可以用lambda表达式简化匿名内部类的书写。
 
@@ -188,7 +188,7 @@ public class ThreadTestDemo2 {
 
 
 
-### 4。原理
+### 原理
 
 方法1：
 
@@ -235,7 +235,7 @@ t.start() → 调用Thread.run() → 检查target是否为null → 调用target.
 
 
 
-### 3。FutureTask 和  Thread  创建线程
+### FutureTask 和  Thread  创建线程
 
 FutureTask封装了Callable，Callable与Runnable不同的是，Callable定义的线程方法可以有返回值
 
@@ -276,9 +276,9 @@ public class ThreadTestDemo3 {
 
 
 
-# 五。线程运行原理
+# 五.线程运行原理
 
-## 栈与栈帧
+## 1.栈与栈帧
 
 JVM由堆，栈，方法区组成，栈内存就是用来给线程用的。
 
@@ -315,7 +315,7 @@ public class ThreadTestDemo4 {
 
 
 
-## 线程运行原理
+## 2.线程运行原理
 
 ```java
 public class ThreadTestDemo4 {
@@ -399,7 +399,7 @@ b 入栈
 
 
 
-## 线程上下文切换 Thread Context Switch
+## 3.线程上下文切换 Thread Context Switch
 
 任务调度器把时间片分给线程之后，线程去使用CPU计算，假如时间片内线程没有执行完任务或者线程被阻塞了，就要把CPU让出来交给另一个线程使用，那交换的过程中操作系统得记录原先的线程执行到哪一步了，之后又轮到这个线程的时候才能接着执行任务。
 
@@ -415,9 +415,9 @@ Java中的程序计数器会记录下一条程序指令的地址。
 
 
 
-# 六。线程方法
+# 六.线程方法
 
-## 1。run 和 start
+## 1.run 和 start
 
 new了一个线程之后，首先进入初始状态，然后调用 **start** 方法来到就绪状态，这里不会立即执行线程任务，而是等待系统资源分配，分配到时间片后，才去执行。
 
@@ -456,11 +456,11 @@ public class ThreadTestDemo5 {
 
 
 
-## 2。getState( ) 线程状态 
+## 2.getState( ) 线程状态 
 
 1.**初始 NEW** ：new ，创建了一个线程对象，还没有调用start
 
-2.**运行 RUNNABE **：就绪和运行中都是运行态（Java中）
+2.**运行 RUNNABLE**：就绪和运行中都是运行态（Java中）
 
 线程对象创建后，其他线程(比如main线程）调用了该对象的start()方法。该状态的线程位于可运行线程池中，等待被线程调度选中，获取CPU的使用权，此时处于就绪状态（ready）。就绪状态的线程在获得CPU时间片后变为运行中状态（running）。
 
@@ -516,11 +516,11 @@ start 方法内部首先会判断线程状态，如果不是 “NEW” 状态，
 
 
 
-## 3。sleep
+## 3.sleep
 
-sleep方法能让线程状态从 **RUNNABE **变为 **TIMED_WAITING**
+sleep方法能让线程状态从 **RUNNABLE** 变为 **TIMED_WAITING**
 
-```JAVA
+```java
 @Slf4j
 public class ThreadTestDemo5 {
     public static void main(String[] args) throws InterruptedException {
@@ -555,7 +555,7 @@ public class ThreadTestDemo5 {
 
 
 
-## 4。interrupt 打断 sleep
+## 4.interrupt 打断 sleep
 
 其他线程使用interrupt方法可以打断正在睡眠的线程，这时候 sleep 方法会抛出InterruptedException异常。
 
@@ -593,7 +593,7 @@ public class ThreadTestDemo6 {
 
 
 
-## 5。TimeUnit 的 sleep
+## 5.TimeUnit 的 sleep
 
 TimeUnit 的sleep方法也可以使线程睡眠，但是可读性更高。
 
@@ -612,7 +612,7 @@ public class ThreadTestDemo7 {
 
 
 
-## 6。yield 和 线程优先级
+## 6.yield 和 线程优先级
 
 **yield：**
 
@@ -731,7 +731,7 @@ yield和优先级并不能真正的控制线程的执行，只是给任务调度
 
 
 
-## 7。防止CPU占用100%
+## 7.防止CPU占用100%
 
 如果没有使用CPU计算，while（true）会使CPU陷入空转浪费CPU，可以使用sleep或者
 
@@ -749,7 +749,7 @@ public class ThreadTestDemo9 {
 
 
 
-## 8。join
+## 8.join
 
 join可以让一个线程同步等待另一个线程。
 
@@ -848,7 +848,7 @@ join方法可以传入一个时间参数，表示最多等待线程多长时间�
 比如：副线程要sleep 2s，但是主线程只等它1.5s，结果就是 r=0.
 
 ```java
-![屏幕截图 2026-03-19 211143](../../Pictures/Screenshots/屏幕截图 2026-03-19 211143.png)@Slf4j
+@Slf4j
 public class ThreadTestDemo11 {
     static int r = 0;
     public static void main(String[] args) throws InterruptedException {
@@ -882,7 +882,7 @@ public class ThreadTestDemo11 {
 
 
 
-## 9。interrupt详解
+## 9.interrupt详解
 
 interrupt可以打断sleep，wait，join
 
@@ -974,7 +974,7 @@ public class ThreadTestDemo13 {
 
 
 
-## 10。interrupted
+## 10.interrupted
 
 interrupted测试当前线程是否被中断（检查中断标志），返回一个boolean并清除中断状态，第二次再调用时中断状态已经被清除，将返回一个false。
 
@@ -1017,7 +1017,7 @@ public class Demo2 {
 
 ![](juc并发编程.assets/屏幕截图 2026-03-20 180653.png)
 
-## 11。两阶段终止模式 （一）
+## 11.两阶段终止模式 （一）
 
 stop方法可以用来停止线程，但是这个方法太暴力了，如果这个线程锁住了某些资源，直接杀死它会使得其他线程获取不到锁拿不到资源，陷入死锁的问题。
 
@@ -1098,7 +1098,7 @@ class TwoPhaseTermination {
 
 
 
-## 12。案列
+## 12.案例
 
 泡茶：分为洗水壶，烧开水，洗茶壶，洗茶杯，拿茶叶等步骤。最耗时的操作是烧开水。
 
@@ -1163,7 +1163,7 @@ public class ThreadTestDemo16 {
 
 
 
-# 七。主线程和守护线程
+# 七.主线程和守护线程
 
 Java程序默认情况下，只有所有线程都结束运行，程序才结束。只要有一个线程没结束运行，程序都不会停止运行。
 
@@ -1181,7 +1181,7 @@ Java程序默认情况下，只有所有线程都结束运行，程序才结束�
 
 
 
-# 一。线程安全问题
+# 一.线程安全问题
 
 假设有两个线程，一个共享变量 n=0，
 
@@ -1238,7 +1238,7 @@ public class ThreadTestDemo17 {
 
 
 
-## 临界区
+## 1.临界区
 
 如果一段代码块内有对**共享资源**的读写操作，那这段代码就是**临界区**。
 
@@ -1251,19 +1251,19 @@ public void decrement() {
 }
 ```
 
-## 竞态条件
+## 2.竞态条件
 
 多个线程在临界区内执行，由于代码的**执行序列不同**而导致结果无法预测，这就是竞态条件。
 
 
 
-# 二。synchronized
+# 二.synchronized
 
 synchronized 指一种阻塞式解决方案，也称**【对象锁】**。
 
 它采用互斥的方式，保证了同一时刻只能有一个线程持有**【对象锁】**，其他线程要是想获取这个对象锁就会被阻塞，保证了线程执行**临界区的代码**的时候不会有其他线程也来执行。
 
-## 1。加在代码块上
+## 1.加在代码块上
 
 语法：
 
@@ -1317,8 +1317,10 @@ public class ThreadTestDemo17 {
 
 - 如果多个线程的临界区内访问的共享资源是相同的，就要获取同一个对象的对象锁
 
-  例如 t1 synchronized(obj1) ，t2 synchronized(obj1)；而不是t1 synchronized(obj1)，t2 synchronized(obj2)
+  例如 t1 synchronized(obj1) ，t2 synchronized(obj1)；
 
+  而不是t1 synchronized(obj1)，t2 synchronized(obj2)
+  
   第二种：获取的都不是同一个对象的锁，就压根锁不住，两个线程就压根不是互斥进行的。
 
 可以改造为面向对象的方式
@@ -1373,7 +1375,7 @@ class Room {
 
 
 
-## 2。加在普通方法上
+## 2.加在普通方法上
 
 ```java
 Class test{
@@ -1392,7 +1394,7 @@ Class test{
 }
 ```
 
-这种写法看上去好像是把方所锁住了一样，但其实并不是，synchronized锁的永远是对象。
+这种写法看上去好像是把方所锁住了一样，但其实并不是，synchronized 锁的永远是对象。
 
 加在方法上锁住的是this，也就是本身这个对象。
 
@@ -1406,7 +1408,7 @@ Class test{
 
 那假如现在，有两个实例对象
 
-A B 两个线程各自执行各自对象的add操作，那么还会锁住吗，还会进行互斥操作吗，
+A B 两个线程各自执行各自对象的add操作，那么还会锁住吗？还会进行互斥操作吗？
 
 ```java
 Counter c1 = new Counter();
@@ -1424,7 +1426,7 @@ synchronized修饰普通方法的锁，是对象级别的，只要锁对象相�
 
 
 
-## 3。加在静态方法上
+## 3.加在静态方法上
 
 synchronized  修饰静态方法
 
@@ -1569,18 +1571,18 @@ room = 0x12345678（存储对象的地址）
 
 
 
-# 三。变量的线程安全
+# 三.变量的线程安全
 
 
 
-## 1。成员变量和静态变量
+## 1.成员变量和静态变量
 
 - 如果未被多个线程共享，则安全。
 - 如果被多个线程共享了，分两种情况。
   - 只读，则线程安全。
   - 读写都有，则可能不安全。
 
-## 2。局部变量
+## 2.局部变量
 
 局部变量作用范围是方法内部，只能在方法内使用，方法外是不知道该变量的。
 
@@ -1738,7 +1740,7 @@ String对象他具有不可变性，即使多个线程同时读取一个String�
 
 
 
-# 四。常见的线程安全类
+# 四.常见的线程安全类
 
 Interger等包装类，HashTable，String等都是线程安全类，内部提供的方法是线程安全的，具有原子性。
 
@@ -1751,7 +1753,7 @@ get和put加了synchronized关键字，都是线程安全的。
 
 
 
-## 1。方法组合使用线程不一定安全
+## 1.方法组合使用线程不一定安全
 
 虽然线程安全类中的方法是原子性的，但是多个方法组合使用就不是原子性了。
 
@@ -1771,7 +1773,7 @@ if (hashTable.get("key") == null) {
 
 <img src="juc并发编程.assets/屏幕截图 2026-03-23 154906.png" style="zoom:67%;" />
 
-## 2。String
+## 2.String
 
 String具有不可变性，创建String的对象就不能在修改。
 
@@ -1789,17 +1791,17 @@ String类被final修饰，防止了子类继承并重写String类内部的方法
 
 
 
-# 五。Monitor
+# 五.Monitor
 
-## 1。Java对象头
+## 1.Java对象头
 
-对象在内存中由三部分组成：
+我们创建的对象在内存中实际上由三部分组成：
 
-**对象头** ，实例数据，对其填充字段。
+**对象头 ，实例数据，对其填充字段。**
 
 **对象头**包括两部分：
 
-**Klass Word** 类型指针：指向**方法区中的类的元数据**的指针，通过它能找对象从属于哪个**Class类**。
+**Klass Word** 类型指针：指向**方法区中的类的元数据**的指针，通过它能找对象从属于哪个**Class 类**。
 
 **Mark Word** 标记字段：记录哈希、GC 信息、锁状态等。
 
@@ -1823,9 +1825,13 @@ String类被final修饰，防止了子类继承并重写String类内部的方法
 
 ![](juc并发编程.assets/20200606113736103.png)
 
-## 2。Monitor（监视器锁）
 
-### synchronized底层实现
+
+
+
+## 2.Monitor（监视器锁）
+
+### synchronized 底层实现
 
 **synchronized** 底层实现依靠 **Monitor**（监视器锁）重量级锁实现的，靠**对象头+Monitor**实现加锁和解锁。
 
@@ -1841,7 +1847,7 @@ String类被final修饰，防止了子类继承并重写String类内部的方法
 
 比如：
 
-线程t2想要执行临界区内的代码，会尝试让**Obj对象和一个Monitor相关联**，会在Obj对象头中的**MarkWord**中记录**Monitor**的**指针地址**。
+线程t2想要执行临界区内的代码，会尝试让**Obj 对象和一个Monitor相关联**，会在Obj对象头中的**MarkWord**中记录**Monitor**的**指针地址**。
 
 此时Monitor中的**Owner**设置为t2，代表t2拥有了这把锁。
 
@@ -1859,7 +1865,7 @@ T2执行完临界区内的代码，然后唤醒EnrtryList中等待的线程竞�
 
 
 
-## 故事
+## 3.故事
 
 - 老王 - 操作系统
 - 小南 - 线程
@@ -1887,9 +1893,9 @@ T2执行完临界区内的代码，然后唤醒EnrtryList中等待的线程竞�
 
 
 
-# 六。synchronized优化原理
+# 六.synchronized优化原理
 
-## 1。轻量级锁
+## 1.轻量级锁
 
 使用**Lock Record**锁记录充当锁。
 
@@ -1932,7 +1938,7 @@ T2执行完临界区内的代码，然后唤醒EnrtryList中等待的线程竞�
 
 - 如果**CAS失败**，分两种情况：
 
-  - **其他线程争抢对象锁**，发现对象头中的状态为**01**，代表已经上锁了，进入**锁膨胀**。
+  - **其他线程争抢对象锁**，发现对象头中的状态为**00**，代表已经上锁了，进入**锁膨胀**。
 
   - 线程自己又执行了synchronized（**锁重入**），比如：method1调用method2，会在栈帧中**再创建一个锁记录**。Object reference还会指向锁对象，但是cas交换会失败，因为线程自己已经上过锁了。此时锁记录不会存储对象的Mark Word，而是空null。
 
@@ -1944,7 +1950,7 @@ T2执行完临界区内的代码，然后唤醒EnrtryList中等待的线程竞�
 
 - 退出synchronized代码块（解锁），如果锁记录取值为null，代表有重入，重置锁记录，重入数-1。
 
-- 不为null，会CAS将 Mark Word的值回复给对象头
+- 不为null，会CAS将 Mark Word的值恢复给对象头
   - 成功，解锁成功
   - 失败，说明轻量级锁进入了膨胀或已经升级为重量级锁，进入重量级锁的解锁流程。
 
@@ -1952,7 +1958,7 @@ T2执行完临界区内的代码，然后唤醒EnrtryList中等待的线程竞�
 
 
 
-## 2。锁膨胀
+## 2.锁膨胀
 
 尝试加**轻量级锁**，但是**CAS**操作失败，一种情况代是表有线程已经为对象加上了轻量级锁，此时产生竞争，发生**锁膨胀**，**轻量级锁**变为**重量级锁**。
 
@@ -1970,7 +1976,7 @@ T2执行完临界区内的代码，然后唤醒EnrtryList中等待的线程竞�
 
 
 
-## 3。自旋优化
+## 3.自旋优化
 
 重量级锁竞争时，可以使用自旋进行优化。
 
@@ -1982,7 +1988,7 @@ T2执行完临界区内的代码，然后唤醒EnrtryList中等待的线程竞�
 
 
 
-## 4。偏向锁
+## 4.偏向锁
 
 **偏向锁**可以优化**轻量级锁**每次重入造成多次CAS操作的问题。
 
@@ -2061,11 +2067,11 @@ T2访问对象，由于此时对对象偏向于T1，会把偏向锁撤销，升�
 
 
 
-## 
 
-# 七。wait / notify
 
-## 1。原理
+# 七.wait / notify
+
+## 1.原理
 
 ![](juc并发编程.assets/屏幕截图 2026-03-25 171319.png)
 
@@ -2076,7 +2082,7 @@ T2访问对象，由于此时对对象偏向于T1，会把偏向锁撤销，升�
 
 
 
-## 2。API
+## 2.API
 
 - obj.wait（）让线程进入WaitSet
 - obj.wait（long timeout）带时效的wait，等待时间内如果没有被其他线程唤醒，自己自动唤醒，进入EntryList去获取锁
@@ -2150,7 +2156,7 @@ public class ThreadTestDemo19 {
 
 
 
-## 3。使用
+## 3.使用
 
 sleep（int n）和 wait（int n）的区别：
 
@@ -2649,7 +2655,7 @@ public class ThreadTestDemo21 {
 ```
 
 ```cmd
-![屏幕截图 2026-03-25 225241](../../Pictures/Screenshots/屏幕截图 2026-03-25 225241.png)![屏幕截图 2026-03-25 225241](../../Pictures/Screenshots/屏幕截图 2026-03-25 225241.png)2026-03-25 22:27:40.051 [烟民] DEBUG JUC.JUCTest.Demo.D1.ThreadTestDemo21 - 有没有烟：false
+2026-03-25 22:27:40.051 [烟民] DEBUG JUC.JUCTest.Demo.D1.ThreadTestDemo21 - 有没有烟：false
 2026-03-25 22:27:40.055 [烟民] DEBUG JUC.JUCTest.Demo.D1.ThreadTestDemo21 - 没有烟，歇一会
 2026-03-25 22:27:40.055 [饥饿者] DEBUG JUC.JUCTest.Demo.D1.ThreadTestDemo21 - 有没有饭：false
 2026-03-25 22:27:40.055 [饥饿者] DEBUG JUC.JUCTest.Demo.D1.ThreadTestDemo21 - 没有饭，等一会
@@ -2664,7 +2670,7 @@ public class ThreadTestDemo21 {
 
 
 
-# 八。同步模式-保护性暂停
+# 八.同步模式-保护性暂停
 
 保护性暂停（Guarded Suspension）用于**一个线程等待另一个线程的执行结果**。
 
@@ -2674,7 +2680,7 @@ public class ThreadTestDemo21 {
 
 ![](juc并发编程.assets/屏幕截图 2026-03-25 225241.png)
 
-## 设计思路
+## 1.设计思路
 
 获取数据：线程抢到对象锁，判断数据是否为空，如果为空代表发送线程还未发送或者未发送完数据，此时调用waiti让线程进入WaitSet中等会，等下次被唤醒，判断数据是否为空，不为空，就拿走数据。
 
@@ -2761,7 +2767,7 @@ class GuardedLoader {
 
 
 
-## 增加超时
+## 2.增加超时
 
 上面的wait是一直等待，如果其他线程忘记唤醒它，他就会一直等。
 
@@ -2795,7 +2801,7 @@ class GuardedLoader {
 
 
 
-## join原理
+## 3.join原理
 
 ```java
 public final synchronized void join(long millis)
@@ -2834,7 +2840,7 @@ join底层通过调用wait方法实现线程阻塞，并通过保护性暂停实
 
 
 
-## 解耦
+## 4.解耦
 
 如果多个类之间都要使用ObjectGuarded对象，作为参数来传递非常不方便，需要一个中间类来接偶。
 
@@ -2996,7 +3002,7 @@ class GuardedObject {
 
 
 
-# 九。异步模式-生产者/消费者
+# 九.异步模式-生产者/消费者
 
 - 保护性暂停模式中，产生数据和消费数据是一一对应的。但是生产者和消费者不需要一一对应。
 - 消息队列可以平衡生产者和消费者的线程资源。
@@ -3005,7 +3011,7 @@ class GuardedObject {
 
 ![](juc并发编程.assets/屏幕截图 2026-03-29 174905.png)
 
-## 实现
+## 1.实现
 
 ```java
 public class ThreadTestDemo22 {
@@ -3140,9 +3146,9 @@ final class Message {
 
 
 
-# 十。Park & UnPark
+# 十.Park & UnPark
 
-## 使用
+## 1.使用
 
 park 和 unpark 都是 LockSupport 中的静态方法：
 
@@ -3190,7 +3196,7 @@ public class ThreadTestDemo23 {
 2026-03-29 22:00:52.025 [t1] DEBUG JUC.JUCTest.Demo.D1.ThreadTestDemo23 - 被唤醒，继续运行
 ```
 
-## 与wait & notify的区别
+## 2.与wait & notify的区别
 
 - wait / notify必须配合**对象锁**使用，但是park / unpark不需要。
 - park / unpark 是以**线程**为单位进行**阻塞**和**唤醒**，unpark可以精确的唤醒指定线程。但是notify / notifyAll只能随机唤醒某一个或者全部唤醒，不能精确唤醒指定线程。
@@ -3209,7 +3215,7 @@ public class ThreadTestDemo23 {
 
 
 
-## 原理
+## 3.原理
 
 每个线程都有一个自己的Parker对象，由三部分组成：counter，cond，mutex
 
@@ -3272,7 +3278,7 @@ public class ThreadTestDemo23 {
 
 
 
-# 十一。线程状态转换
+# 十一.线程状态转换
 
 <img src="juc并发编程.assets/屏幕截图 2026-03-29 225400.png" style="zoom:67%;" />
 
@@ -3375,7 +3381,7 @@ t 线程用 `synchronized(obj)` 获取了对象锁后
 
 
 
-# 十二。多把锁
+# 十二.多把锁
 
 ```java
 public class ThreadTestDemo25 {
@@ -3476,7 +3482,7 @@ class BigRoom {
 
 
 
-## 活跃性
+## 1.活跃性
 
 线程内的代码是有限的，但是因为某种原因，一直执行不完，这就是线程的活跃性。
 
@@ -3592,7 +3598,7 @@ public class ThreadTestDemo27 {
 
 
 
-# 十三。ReentrantLock 可重入锁
+# 十三.ReentrantLock 可重入锁
 
 与synchronized对比：
 
@@ -3603,7 +3609,7 @@ public class ThreadTestDemo27 {
 - synchronized是JVM层面实现的，ReentrantLock是Java层面实现的。
 - 相同点：都支持可重入
 
-## 使用
+## 1.使用
 
 先创建ReentranLock对象，通过对象获取锁。
 
@@ -3621,7 +3627,7 @@ try {
 
 
 
-## 可重入
+## 2.可重入
 
 一个线程如果首次获得了对象锁，当他再次获取对象锁的时候依然能够获取到这把锁，这就是可重入.
 
@@ -3669,7 +3675,7 @@ public class ThreadTestDemo28 {
 
 
 
-## 可打断
+## 3.可打断
 
 A线程如果没有抢到 lock 锁，就会进入lock的阻塞队列等待抢锁。如果不想让他死等，这时候其他线程调用interrupt方法可以打断A线程等待，就是让A被再等了。
 
@@ -3713,7 +3719,7 @@ public class ThreadTestDemo29 {
 
 
 
-## 锁超时
+## 4.锁超时
 
 lockInterruptbily 配合 interrupt确实能打断，但是是一种**被动的**方式，等待线程必须由其他线程调用打断方法完成打断。
 
@@ -3836,7 +3842,7 @@ public class ThreadTestDemo30 {
 
 
 
-## 公平锁
+## 5.公平锁
 
 synchronized中的锁是不公共的，所有在EntryLIst中的线程，只要一抢锁都是一拥而上，不是说你是先进入阻塞队列中的就让你先获得锁。
 
@@ -3852,7 +3858,7 @@ ReentrantLock 默认是不公共的，但是可以通过构造函数设置为公
 
 
 
-## 条件变量
+## 6.条件变量
 
 synchronized中的 WatiSet就是一个条件变量
 
@@ -4024,11 +4030,11 @@ public class ThreadTestDemo32 {
 
 
 
-# 十四。同步模式-控制线程运行次序
+# 十四.同步模式-控制线程运行次序
 
 
 
-## 固定执行次序
+## 1.固定执行次序
 
 线程t1想打印1，线程t2想打印2，现在要求必须的先打印2，在打印1.
 
@@ -4169,7 +4175,7 @@ public class ThreadTestDemo35 {
 
 
 
-# 十五。共享模型之内存
+# 十五.共享模型之内存
 
 ## 1.Java内存模型
 
@@ -4575,7 +4581,7 @@ public void read() {
 
 
 
-## 8.double-checkled locking
+## 8.double-checked locking
 
 ```java
 public final class Singleton {
@@ -4599,7 +4605,7 @@ public final class Singleton {
 
 但是问题是每调用一次getInstance，就进行一次synchronized，实际上只有第一次进行实例化的时候才这真正用到 synchronized。这性能就很低。
 
-double-checkled locking 单列模式
+double-checked locking 单例模式
 
 ```java
 public final class Singleton {
@@ -4631,12 +4637,12 @@ public final class Singleton {
 
 
 
-## 9.double-checkled locking 问题解决
+## 9.double-checked locking 问题解决
 
 可以在INSTANCE加上volatile，保证顺序性（禁止指令重排序）
 
 ```java
-![屏幕截图 2026-04-02 162623](../../Pictures/Screenshots/屏幕截图 2026-04-02 162623.png)public final class Singleton {
+public final class Singleton {
     private Singleton() { }
     private static volatile Singleton INSTANCE = null;
     public static Singleton getInstance() {
@@ -4655,11 +4661,11 @@ public final class Singleton {
 
 
 
-## 10.happense-before规则
+## 10.happens-before规则
 
-happense-before 规定了**线程对共享变量的写操作对其他线程对该变量的读操作是可见的的情况**。
+happens-before 规定了**线程对共享变量的写操作对其他线程对该变量的读操作是可见的情况**。
 
-如果不遵守happense-before ，JMM就不能保证线程对某个共享变量的写操作对其他线程的可见性。
+如果不遵守 happens-before ，JMM就不能保证线程对某个共享变量的写操作对其他线程的可见性。
 
 
 
@@ -4681,6 +4687,8 @@ new Thread(() -> {
     }
 }, "t2").start();
 ```
+
+![](juc并发编程  1.assets/屏幕截图 2026-04-02 162623.png)
 
 
 
@@ -4779,7 +4787,7 @@ new Thread(() -> {
 
 
 
-# 十六。共享模型之无锁
+# 十六.共享模型之无锁
 
 ## 1.问题
 
@@ -4856,7 +4864,7 @@ Demo演示方法：创建1000个线程，都执行扣减余额的操作，每个
 
 ![](juc并发编程  1.assets/屏幕截图 2026-04-03 160817.png)
 
-结局办法：在扣减余额的临界区添加synchronized上锁。
+解决办法：在扣减余额的临界区添加synchronized上锁。
 
 ### 加锁实现
 
@@ -5773,7 +5781,7 @@ cells、cell都已经创建了
 
 ### 
 
-# 十七。共享模型之不可变
+# 十七.共享模型之不可变
 
 SimpleDateFormat 可变类的问题
 
@@ -5880,7 +5888,7 @@ substring实际上创建了一个新的String对象，并且把原String对象�
 
 
 
-## 5.自定义连接池	
+## 5.自定义连接池
 
 使用享元模式+多线程自定义数据库连接池：
 
@@ -6009,7 +6017,7 @@ final修饰的变量赋值之后就是常量了，无法对他的值在进行修
 
 
 
-# 十八。并发工具
+# 十八.并发工具
 
 
 
@@ -7679,7 +7687,7 @@ class Task extends RecursiveTask<Integer> {
 
 
 
-# 十九。JUC工具包
+# 十九.JUC工具包
 
 
 
@@ -7687,7 +7695,7 @@ class Task extends RecursiveTask<Integer> {
 
 ### 概述
 
-全称是 AbstractQueuedSynchronizer，是阻塞式锁和相关的同步器工具的框架
+全称是 AbstractQueuedSynchronizer，是阻塞式锁和相关的同步器工具的框架。
 
 特点：
 
@@ -9926,7 +9934,7 @@ public class ThreadTestDem16 {
 
 
 
-## 7.cylicbarrier
+## 7.CyclicBarrier
 
 假设现在有这样一个场景，有三个线程，分别执行三个任务，主线程也是需要等待他们各自执行完成之后，进行汇总，但是现在这三个线程需要循环执行三次，也就是说，每执行完一轮，主线程就汇总一次，可以使用 CountDownLatch 让主线程等待他们执行完。
 
@@ -9987,11 +9995,11 @@ public class ThreadTestDem16 {
 
 ### 概念
 
-cylicbarrier 循环栅栏，与 CountDownLatch 一样，都是用来进行线程之间协作的同步工具类，可以通过构造方法指定计数个数。允许一组线程互相等待，确保直到所有线程都达到预定屏障点后才能被放行继续执行后续的操作。
+CyclicBarrier 循环栅栏，与 CountDownLatch 一样，都是用来进行线程之间协作的同步工具类，可以通过构造方法指定计数个数。允许一组线程互相等待，确保直到所有线程都达到预定屏障点后才能被放行继续执行后续的操作。
 
 <img src="juc并发编程 .assets/屏幕截图 2026-04-17 171939-1776417649108-3.png" style="zoom:50%;" />
 
-与 CountDownLatch 不同的是，cylicbarrier 支持屏障的重复使用，栅栏可以在使用完之后，恢复到初始值，以便于下次使用，这样就无需像 CountDownLatch  一样重复创建新的 CountDownLatch  对象了，非常适合多轮次的任务同步。
+与 CountDownLatch 不同的是，CyclicBarrier 支持屏障的重复使用，栅栏可以在使用完之后，恢复到初始值，以便于下次使用，这样就无需像 CountDownLatch  一样重复创建新的 CountDownLatch  对象了，非常适合多轮次的任务同步。
 
 ![](juc并发编程 .assets/24614072870d4c618120522dc6bafe33tplv-73owjymdk6-jj-mark-v1_0_0_0_0_5o6Y6YeR5oqA5pyv56S-5Yy6IEAg5byC5bi45ZCb_q75.webp)
 
@@ -9999,7 +10007,7 @@ cylicbarrier 循环栅栏，与 CountDownLatch 一样，都是用来进行线程
 
 ### 基本原理
 
-​	CyclicBarrier可以使一定数量的线程反复地在栅栏位置处汇集，使用 cylicbarrier 的线程被叫做参与方，cylicbarrier 的内部维护了一个显式锁 ReentrantLock。
+​	CyclicBarrier可以使一定数量的线程反复地在栅栏位置处汇集，使用 CyclicBarrier 的线程被叫做参与方，CyclicBarrier 的内部维护了一个显式锁 ReentrantLock。
 
 ​	当线程到达栅栏位置时将调用`await`方法，也是将计数器减1，如果此时计数器不为 0，这些线程就会被暂停，直到最后一个线程也到达栅栏处，并调用 `await`方法，将计数器减为 0，并且唤醒其他暂停的线程，相当于把栅栏打开了，将线程放行了。而最后一个到达的线程是不会被暂停的。
 
@@ -10167,7 +10175,7 @@ public class ThreadTestDem16 {
 
 
 
-# 二十。并发安全集合类
+# 二十.并发安全集合类
 
 
 
@@ -10195,7 +10203,7 @@ JDK 7 采用的是头插法，即新进来的元素会插在链表的头部。
 
 扩容逻辑：
 
-简单来说：他会遍历原数组当中的每一个桶位，首先获取桶位上的头节点，并判断该桶位上是否有链表。如果有，将头节点的下一个 enxt节点保存起来，之后计算节点在新数组当中的位置，采用头插法将头节点插入到新数组当中即，之后处理下一个节点。
+简单来说：他会遍历原数组当中的每一个桶位，首先获取桶位上的头节点，并判断该桶位上是否有链表。如果有，将头节点的下一个 next节点保存起来，之后计算节点在新数组当中的位置，采用头插法将头节点插入到新数组当中即，之后处理下一个节点。
 
 ```java
 // JDK7扩容核心代码
@@ -10224,7 +10232,7 @@ void transfer(Entry[] newTable) {
 
 **单线程扩容过程：**
 
-1. 处理A：先执行A.next = newTable[i]，因为此时新数组的为上还没有元素，所以A.next = null, newTable[0] = A
+1. 处理A：先执行A.next = newTable[i]，因为此时新数组的桶位上还没有元素，所以A.next = null, newTable[0] = A
 2. 处理B：B.next = A, newTable[0] = B
 3. 处理C：C.next = B, newTable[0] = C
 4. 最终链表：C → B → A

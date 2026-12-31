@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 450" width="1280" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1226"/>
+      <stop offset="100%" stop-color="#111936"/>
+    </linearGradient>
+    <linearGradient id="topCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" fill-opacity="0.4"/>
+    </pattern>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="450" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="450" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="1278" height="448" rx="17" fill="none" stroke="#2D3A66" stroke-width="1.5"/>
+  <rect x="2" y="1" width="1276" height="4" rx="2" fill="url(#topCyan)"/>
+
+  <!-- Header -->
+  <rect x="526" y="28" width="228" height="26" rx="13" fill="#122736" stroke="#22D3EE" stroke-width="1.1"/>
+  <text x="640" y="45.5" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#67E8F9">JMM &amp; MEMORY BARRIERS</text>
+  <text x="640" y="88" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">Java 内存模型与 volatile / happens-before 机制</text>
+
+  <!-- Left panel: JMM Working Memory vs Main Memory -->
+  <rect x="44" y="118" width="590" height="240" rx="14" fill="#121A35" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="68" y="146" font-family="'SF Mono',Consolas,monospace" font-size="12.5" font-weight="700" fill="#7DD3FC">01 · JMM 内存交互模型</text>
+
+  <!-- Thread 1 / 2 / 3 -->
+  <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="70" y="164" width="150" height="36" rx="8" fill="#1D355B" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="145" y="187" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Thread 1</text>
+
+    <rect x="264" y="164" width="150" height="36" rx="8" fill="#1D355B" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="339" y="187" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Thread 2</text>
+
+    <rect x="458" y="164" width="150" height="36" rx="8" fill="#1D355B" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="533" y="187" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Thread 3</text>
+
+    <!-- Working Memories -->
+    <rect x="70" y="218" width="150" height="46" rx="8" fill="#1A183B" stroke="#818CF8" stroke-width="1.2"/>
+    <text x="145" y="238" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C4B5FD">工作内存（副本）</text>
+    <text x="145" y="255" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="10.5" fill="#94A3B8">L1/L2 Cache</text>
+
+    <rect x="264" y="218" width="150" height="46" rx="8" fill="#1A183B" stroke="#818CF8" stroke-width="1.2"/>
+    <text x="339" y="238" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C4B5FD">工作内存（副本）</text>
+    <text x="339" y="255" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="10.5" fill="#94A3B8">L1/L2 Cache</text>
+
+    <rect x="458" y="218" width="150" height="46" rx="8" fill="#1A183B" stroke="#818CF8" stroke-width="1.2"/>
+    <text x="533" y="238" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C4B5FD">工作内存（副本）</text>
+    <text x="533" y="255" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="10.5" fill="#94A3B8">L1/L2 Cache</text>
+
+    <!-- Arrows -->
+    <line x1="145" y1="200" x2="145" y2="216" stroke="#38BDF8" stroke-width="1.5"/>
+    <line x1="339" y1="200" x2="339" y2="216" stroke="#38BDF8" stroke-width="1.5"/>
+    <line x1="533" y1="200" x2="533" y2="216" stroke="#38BDF8" stroke-width="1.5"/>
+
+    <line x1="145" y1="268" x2="145" y2="294" stroke="#38BDF8" stroke-width="1.6" marker-start="url(#arrSky)" marker-end="url(#arrSky)"/>
+    <line x1="339" y1="268" x2="339" y2="294" stroke="#38BDF8" stroke-width="1.6" marker-start="url(#arrSky)" marker-end="url(#arrSky)"/>
+    <line x1="533" y1="268" x2="533" y2="294" stroke="#38BDF8" stroke-width="1.6" marker-start="url(#arrSky)" marker-end="url(#arrSky)"/>
+
+    <!-- Main Memory -->
+    <rect x="70" y="298" width="538" height="44" rx="10" fill="#2A2018" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="339" y="325" text-anchor="middle" font-size="14" font-weight="700" fill="#FCD34D">主内存 Main Memory（所有线程共享变量）</text>
+  </g>
+
+  <!-- Right panel: volatile Memory Barriers -->
+  <rect x="654" y="118" width="582" height="240" rx="14" fill="#121A35" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="678" y="146" font-family="'SF Mono',Consolas,monospace" font-size="12.5" font-weight="700" fill="#67E8F9">02 · volatile 内存屏障（保证可见性 &amp; 有序性）</text>
+
+  <!-- Write path -->
+  <rect x="678" y="166" width="534" height="82" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.1"/>
+  <text x="694" y="188" font-family="'SF Mono',Consolas,monospace" font-size="11.5" font-weight="700" fill="#FCD34D">写操作 WRITE：</text>
+
+  <rect x="694" y="198" width="110" height="36" rx="7" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+  <text x="749" y="220" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#E2E8F0">普通写</text>
+  <line x1="804" y1="216" x2="824" y2="216" stroke="#F59E0B" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+
+  <rect x="826" y="198" width="116" height="36" rx="7" fill="#2A2018" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="884" y="220" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="11" font-weight="700" fill="#FCD34D">StoreStore</text>
+  <line x1="942" y1="216" x2="962" y2="216" stroke="#F59E0B" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+
+  <rect x="964" y="198" width="114" height="36" rx="7" fill="#122736" stroke="#22D3EE" stroke-width="1.2"/>
+  <text x="1021" y="220" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="11.5" font-weight="700" fill="#67E8F9">volatile 写</text>
+  <line x1="1078" y1="216" x2="1098" y2="216" stroke="#F59E0B" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+
+  <rect x="1100" y="198" width="98" height="36" rx="7" fill="#2A2018" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="1149" y="220" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="11" font-weight="700" fill="#FCD34D">StoreLoad</text>
+
+  <!-- Read path -->
+  <rect x="678" y="260" width="534" height="82" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.1"/>
+  <text x="694" y="282" font-family="'SF Mono',Consolas,monospace" font-size="11.5" font-weight="700" fill="#7DD3FC">读操作 READ：</text>
+
+  <rect x="694" y="292" width="118" height="36" rx="7" fill="#122736" stroke="#22D3EE" stroke-width="1.2"/>
+  <text x="753" y="314" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="11.5" font-weight="700" fill="#67E8F9">volatile 读</text>
+  <line x1="812" y1="310" x2="834" y2="310" stroke="#F59E0B" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+
+  <rect x="836" y="292" width="110" height="36" rx="7" fill="#1E1A3B" stroke="#818CF8" stroke-width="1.2"/>
+  <text x="891" y="314" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="11" font-weight="700" fill="#C4B5FD">LoadLoad</text>
+  <line x1="946" y1="310" x2="968" y2="310" stroke="#F59E0B" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+
+  <rect x="970" y="292" width="110" height="36" rx="7" fill="#1E1A3B" stroke="#818CF8" stroke-width="1.2"/>
+  <text x="1025" y="314" text-anchor="middle" font-family="'SF Mono',Consolas,monospace" font-size="11" font-weight="700" fill="#C4B5FD">LoadStore</text>
+  <line x1="1080" y1="310" x2="1102" y2="310" stroke="#F59E0B" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+
+  <rect x="1104" y="292" width="94" height="36" rx="7" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+  <text x="1151" y="314" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#E2E8F0">后续读/写</text>
+
+  <!-- Bottom happens-before strip -->
+  <rect x="44" y="376" width="1192" height="50" rx="12" fill="#181C34" stroke="#818CF8" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="68" y="406" font-family="'SF Mono',Consolas,monospace" font-size="12" font-weight="700" fill="#C4B5FD">happens-before 规则：</text>
+  <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600">
+    <rect x="242" y="387" width="166" height="28" rx="14" fill="#101D36" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="325" y="405" text-anchor="middle" fill="#7DD3FC">unlock → lock 可见</text>
+
+    <rect x="422" y="387" width="186" height="28" rx="14" fill="#122736" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="515" y="405" text-anchor="middle" fill="#67E8F9">volatile 写 → 读可见</text>
+
+    <rect x="622" y="387" width="176" height="28" rx="14" fill="#2A2018" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="710" y="405" text-anchor="middle" fill="#FCD34D">start / join 前后可见</text>
+
+    <rect x="812" y="387" width="188" height="28" rx="14" fill="#122826" stroke="#34D399" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="906" y="405" text-anchor="middle" fill="#6EE7B7">interrupt 前写后可见</text>
+
+    <rect x="1014" y="387" width="204" height="28" rx="14" fill="#2B1A2B" stroke="#FB7185" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="1116" y="405" text-anchor="middle" fill="#FDA4AF">DCL 单例必加 volatile</text>
+  </g>
+</svg>
